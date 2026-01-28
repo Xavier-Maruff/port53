@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/typography';
+
+@theme {
+    --color-brand-orange: hsl(14, 100%, 64%);
+    --color-brand-purple: hsl(247, 100%, 63%);
+
+    --font-sans:
+        "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-display: "Outfit", sans-serif;
+    --font-mono:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer utilities {
+    .theme-gradient {
+        @apply absolute inset-0 -z-10 w-full h-full transition-colors duration-500;
+        background-color: hsl(0, 0%, 100%);
+        background-image:
+            radial-gradient(
+                circle at 32% 16%,
+                hsla(14, 100%, 64%, 0.33) 17%,
+                transparent 61%
+            ),
+            radial-gradient(
+                circle at 75% 1%,
+                hsla(247, 100%, 63%, 0.3) 11%,
+                transparent 63%
+            );
+        background-blend-mode: multiply, multiply;
+    }
+
+    .dark .theme-gradient {
+        background-color: hsl(222, 47%, 11%);
+        background-image:
+            radial-gradient(
+                circle at 32% 16%,
+                hsla(14, 100%, 64%, 0.2) 17%,
+                transparent 61%
+            ),
+            radial-gradient(
+                circle at 75% 1%,
+                hsla(247, 100%, 63%, 0.2) 11%,
+                transparent 63%
+            );
+        background-blend-mode: screen, screen;
+    }
+}
+
+@layer base {
+    html {
+        @apply bg-transparent;
+    }
+    body {
+        @apply bg-transparent text-slate-900 dark:text-slate-100 antialiased h-screen w-screen overflow-hidden selection:bg-brand-purple/20;
+    }
+}

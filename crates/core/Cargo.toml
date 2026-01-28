@@ -1,0 +1,11 @@
+[package]
+name = "port53"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22.1"
+brotli = "8.0.2"
+hickory-resolver = "0.25.2"
+serde = { version = "1.0.228", features = ["derive"] }
+tokio = "1.49.0"

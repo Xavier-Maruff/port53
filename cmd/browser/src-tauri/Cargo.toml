@@ -1,0 +1,23 @@
+[package]
+name = "port53-browser"
+version = "0.1.0"
+description = "Browser with native Port53 protocol support"
+authors = ["you"]
+edition = "2021"
+
+
+[lib]
+name = "port53_browser_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hickory-resolver = "0.25.2"
+tokio = { version = "1.49.0", features = ["full"] }
+port53 = { path = "../../../crates/core" }
